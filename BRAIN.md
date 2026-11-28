@@ -47,3 +47,10 @@ Project key: `forsvn/app-preview`.
   the private work record. Do not publish the private locator here.
 - Do not switch accounts, providers, sharing, credentials, or settings to
   bypass an access failure.
+
+## Project records
+
+- [VISION.md](VISION.md): purpose, intended users and outcomes.
+- [PROGRESS.md](PROGRESS.md): current evidence, decision gates and next steps.
+- [ANATOMY.md](ANATOMY.md): implemented architecture, tech stack and working commands.
+- Supporting: [DESIGN.md](DESIGN.md), [README.md](README.md), and [CHANGELOG.md](CHANGELOG.md).
