@@ -7,10 +7,11 @@ package keeps the old `bb-plugin-app-preview` name.
 
 ## Stack
 
-- Host: BB 0.41+ and `@get-bb/plugin-sdk` 0.4.34. BB supplies the runtime and Connect.
-- App: TypeScript server, React panels, Radix, Hugeicons, and Zod.
-- State: SQLite through `better-sqlite3`. Runtime state only, not project knowledge.
-- Checks: Vitest, oxlint, and `tsc`.
+- Host: BB 0.41+ and `@get-bb/plugin-sdk` 0.4.34 (the minimum the manifest
+  declares). BB supplies the runtime, React, and Connect.
+- App: TypeScript 5 server, React 19 panels, Radix, Hugeicons 4, Zod 4.
+- State: SQLite through `better-sqlite3` 12. Runtime state only, not project knowledge.
+- Checks: Vitest 3, oxlint 1, and `tsc`.
 
 ## Map
 
@@ -26,10 +27,22 @@ package keeps the old `bb-plugin-app-preview` name.
 
 ## How it connects
 
-1. A panel, the CLI, or an agent tool calls the server.
-2. The service detects a recipe and starts it in a BB terminal.
-3. Ready parsing finds the URL; the browser opens if the mode is `agent`.
-4. Share calls `bb connect expose`; classification guards block Docker and system ports.
+```mermaid
+flowchart LR
+  panel["Preview and ports panels<br/>app/app.tsx, app/ports-panel.tsx"] -->|RPC| server["Plugin server<br/>app/server.ts"]
+  cli["BB CLI and agent tools"] --> server
+  server -->|agent actions| confirm["Confirmation tokens<br/>app/confirm.ts"]
+  server --> service["Preview lifecycle<br/>app/service.ts"]
+  service --> detect["Recipe detection<br/>app/detect.ts"]
+  service -->|start recipe| term["BB terminal"]
+  term -->|output| ready["URL finder<br/>app/ready.ts"]
+  service -->|mode agent| browser["BB in-app browser<br/>app/browser-tabs.ts"]
+  server --> ports["Port scan, classify, kill<br/>app/ports-actions.ts, app/ports-*.ts"]
+  service & ports --> store[("SQLite state<br/>app/store.ts")]
+  service & ports -->|share| connect["bb connect expose<br/>app/share-port.ts"]
+```
+
+- Classification guards block Docker and system ports before a kill or share.
 
 ## Run
 
