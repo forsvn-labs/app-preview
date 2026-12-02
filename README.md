@@ -2,10 +2,10 @@
 
 BB plugin for starting worktree apps and listing, sharing, or stopping listeners.
 
-- [VISION.md](VISION.md): users, outcomes, capabilities, and boundaries.
-- [BRAIN.md](BRAIN.md): external knowledge key and authorized Drive access.
-- [ANATOMY.md](ANATOMY.md): plugin architecture and repository map.
-- [PROGRESS.md](PROGRESS.md): dated source/release state and remaining checks.
+- [VISION.md](VISION.md): users, outcomes, and boundaries.
+- [USAGE.md](USAGE.md): features, CLI, and settings.
+- [PROGRESS.md](PROGRESS.md): next action, backlog, and recent releases.
+- [ANATOMY.md](ANATOMY.md): plugin architecture, commands, and sources.
 
 ## Install from this checkout
 
@@ -20,7 +20,7 @@ bb plugin install .
 Open Preview in the thread side panel or run `bb preview detect`.
 Start may install dependencies and run repository scripts; Share exposes
 a port through BB Connect, and Kill sends a process signal. Review the
-[full behavior and settings](app/README.md) before using those actions.
+[usage and limits](USAGE.md) before using those actions.
 
 Development checks from `app/`: `npm test`, `npm run lint`, and
 `npm run typecheck`. [CHANGELOG.md](CHANGELOG.md) records release history;
