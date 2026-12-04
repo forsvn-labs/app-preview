@@ -52,7 +52,7 @@ flowchart LR
 
 ## Sources
 
-- Google Drive project `forsvn/app-preview`: BB and SDK references, demo originals, planning, and review captures. Open `OPEN THIS.md` first. Access: Hung's personal account; resolve with `python3 drive_projects.py forsvn/app-preview` in the private tools repository.
+- Google Drive project `forsvn/app-preview`: empty since the 2026-12-02 cleanup; the key stays for new originals. Access: Hung's personal account; resolve with `python3 drive_projects.py forsvn/app-preview` in the private tools repository.
 - Marketplace listing: [get-bb/marketplace PR #194](https://github.com/get-bb/marketplace/pull/194).
 
 ## Gotchas
