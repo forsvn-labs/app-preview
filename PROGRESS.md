@@ -4,6 +4,8 @@
 
 **Shipped:** Nothing shipped today. The marketplace entry still points to the old repository address.
 
+The owner approved the [vision](VISION.md#what-we-choose): one preview process per worktree instead of a general process manager. Keep the [BB Play icon](DESIGN.md#taste-and-rationale). Use Doop only if the owner requests custom artwork.
+
 **For people:** Use the [checkout instructions](README.md#quick-start) while we check the marketplace install.
 
 **Next:** The release maintainer should reinstall from the marketplace and check that BB loads `app/` from the intended tag.
