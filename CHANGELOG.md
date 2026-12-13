@@ -1,27 +1,69 @@
 # App Preview changelog
 
-Dates below retain the recorded release history. Later unreleased source
-and verification work is tracked in [PROGRESS.md](PROGRESS.md).
+## Unreleased
 
-## 2026-09-10 — 0.2.9
+- The [playbook](FEATURES.md) now includes command output and steps to check
+  a share or stop a listener. See [Progress](PROGRESS.md) for install checks.
 
-- Tagged public `v0.2.9`: argv-based launches, scoped package support,
-  detected-recipe-only agent starts, and plugin-issued confirmations for
-  agent share/unshare/kill. Documented install/script/signal/Connect behavior.
+## 0.2.9 — 2026-09-10
 
-## 2026-09-07 — 0.2.7–0.2.8
+### Changed
 
-- Added manual/agent browser modes, preferred frontend ready URLs, and
-  shared a replacement port before releasing the previous exposure.
+- Start passes the program and arguments separately. Use plain arguments
+  when you [override a command](FEATURES.md#preview-an-app).
+- Agents can only start detected recipes. [Confirm agent requests](FEATURES.md#ask-an-agent-to-run-a-preview)
+  to share, unshare, or kill in BB. The install guide explains scripts,
+  dependencies, process signals, and BB Connect access.
 
-## 2026-09-06 — 0.2.3–0.2.6
+### Fixed
 
-- Added browser settings, Ports inventory/actions, BB Connect sharing,
-  guarded kill, preview Share/Unshare, and a git-install build fix.
+- Preview recognizes scoped packages.
 
-## 2026-09-05 — 0.2.0–0.2.2
+[Release v0.2.9](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.9)
 
-- Added browser lifecycle integration, unavailable-worktree handling,
-  and Connect-based remote preview.
+## 0.2.7–0.2.8 — 2026-09-07
 
-Earlier details remain in Git history; no new release is claimed here.
+### Added
+
+- [Choose when the browser opens](FEATURES.md#choose-when-the-browser-opens).
+  Select `agent` for automatic tabs. The default is `manual`.
+
+### Fixed
+
+- Preview prefers the frontend URL when the terminal also shows an API URL.
+  When the port changes, Preview shares the new port before it removes the old share.
+
+[Tag v0.2.8](https://github.com/forsvn-labs/app-preview/tree/v0.2.8)
+
+## 0.2.3–0.2.6 — 2026-09-06
+
+### Added
+
+- Adjust browser settings and [find listening ports](FEATURES.md#find-a-listening-port).
+  Use **Share** and **Unshare** in Preview or Ports. Use **Kill** to
+  [free a development port](FEATURES.md#free-a-port). System apps and
+  Docker-published ports are protected.
+
+### Fixed
+
+- The plugin builds during installation from Git.
+
+[Tag v0.2.6](https://github.com/forsvn-labs/app-preview/tree/v0.2.6)
+
+## 0.2.0–0.2.2 — 2026-09-05
+
+### Added
+
+- Preview manages the in-app browser and reports when a worktree is unavailable.
+  Use BB Connect to [open a preview remotely](FEATURES.md#share-to-a-phone-or-remote-browser).
+
+[Release v0.2.2](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.2)
+
+## 0.1.0 — 2026-09-05
+
+### Added
+
+- [Preview an app](FEATURES.md#preview-an-app) from the current BB thread.
+  Choose a startable app in a monorepo and control it from the panel.
+
+[Tag v0.1.0](https://github.com/forsvn-labs/app-preview/tree/v0.1.0)

@@ -1,27 +1,44 @@
 # App Preview
 
-BB plugin for starting worktree apps and listing, sharing, or stopping listeners.
+Run the app from your current BB thread and open it on your computer or phone.
+If the worktree contains several apps, choose one in **Preview**. Use **Ports**
+to see which processes listen on the BB machine.
 
-- [VISION.md](VISION.md): users, outcomes, and boundaries.
-- [USAGE.md](USAGE.md): features, CLI, and settings.
-- [PROGRESS.md](PROGRESS.md): next action, backlog, and recent releases.
-- [ANATOMY.md](ANATOMY.md): plugin architecture, commands, and sources.
+## Quick start
 
-## Install from this checkout
+Use BB 0.41 or later with plugin SDK 0.4.34 or later. Start at the root of
+this checkout. The [marketplace entry](PROGRESS.md#2026-12-13) still uses
+the old repository address.
 
-Requires BB 0.41+ and plugin SDK 0.4.34+.
+1. Install the plugin:
 
-```bash
-cd app
-npm ci
-bb plugin install .
-```
+   ```sh
+   cd app
+   npm ci
+   bb plugin install .
+   ```
 
-Open Preview in the thread side panel or run `bb preview detect`.
-Start may install dependencies and run repository scripts; Share exposes
-a port through BB Connect, and Kill sends a process signal. Review the
-[usage and limits](USAGE.md) before using those actions.
+2. Open a BB thread for an app you trust. Run `bb preview detect` to check
+   the worktree and start command.
+3. Open **Preview** in the thread side panel. Choose the app and select **Start**.
+   When the URL appears, select **Open in browser**. See the [demo](app/demo.gif).
 
-Development checks from `app/`: `npm test`, `npm run lint`, and
-`npm run typecheck`. [CHANGELOG.md](CHANGELOG.md) records release history;
-[PROGRESS.md](PROGRESS.md) records the legacy distribution-locator mismatch.
+This plugin has full access to run repository scripts and install dependencies.
+BB Connect can make the app available to anyone with the share URL.
+**Kill** sends a signal to a process on the BB machine.
+
+## Explore
+
+- [Preview and manage ports](FEATURES.md) · [Release notes](CHANGELOG.md)
+- [Product goals](VISION.md) · [Current work](PROGRESS.md)
+- [Operator guide](ANATOMY.md) · [Design rules](DESIGN.md) · [Original files](BINARY.md)
+
+## Contributing
+
+[Report a problem](https://github.com/forsvn-labs/app-preview/issues) with the
+BB version, steps, and expected result. Before you open a pull request, run
+the [development checks](ANATOMY.md#run) from `app/`. Include any failures.
+
+## License
+
+[MIT](app/LICENSE). See [third-party credits](app/THIRD_PARTY.md) for the port tools.

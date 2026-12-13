@@ -1,51 +1,85 @@
 ---
-version: alpha
 name: App Preview
-description: BB plugin panels that inherit the BB host theme. No tokens of their own.
-omitted:
-  - section: colors
-    reason: The BB host theme supplies every color through shadcn CSS variables.
-  - section: typography
-    reason: The BB host theme supplies the fonts.
-  - section: rounded
-    reason: The BB host theme supplies the radii.
-  - section: spacing
-    reason: Tailwind defaults inside the host panel.
+description: Preview a worktree app and manage ports in the BB host theme.
+colors: {}
+typography: {}
+rounded: {}
+spacing: {}
 ---
 
 # App Preview design
 
-Design judgment lives in [TASTE.md](TASTE.md). No Doop canvas: the plugin has
-no logo or marketing designs. Its BB icon is the stock `Play` icon
-([app/package.json](app/package.json)).
-
 ## Overview
 
-The Preview and Ports panels sit inside BB and use BB's visual language. They
-add no colors, fonts, or radii. The panels are
-[app/app.tsx](app/app.tsx) and [app/ports-panel.tsx](app/ports-panel.tsx).
+Show which worktree and app you are about to run. In Ports, show which
+process owns each port. Keep the state visible beside the action.
+BB supplies the theme. The plugin defines no separate tokens or design canvas.
+
+## Colors
+
+- Use `text-foreground` for a running preview and `text-destructive` for
+  an error or exit. Keep the status text so color is never the only signal.
+- Use `text-muted-foreground` for secondary details. Check that the path and
+  URL stay legible against the panel background in each BB theme.
+- Use the host's `border-border` and `rounded-md` for listener rows.
+
+## Typography
+
+- Inherit the BB font and fallback stack. The plugin ships no font files.
+- Use `text-sm` for labels and `text-xs` for metadata.
+- Use `font-mono` for paths, URLs, port numbers, and logs.
+
+## Layout
+
+- Keep Preview actions below the scroll area. Wrap them with `flex-wrap gap-2`
+  on narrow panels.
+- Keep the Ports filter above the scrolling list. Use `px-4 py-3` on the list.
+- Break long URLs across lines so the copy button stays visible.
+- Stack confirmation buttons on narrow screens. Use a row from `sm` up.
 
 ## Components
 
-- shadcn/ui primitives from the BB plugin registry (`@bb`), with no restyling.
-- Hugeicons for icons.
-- Keep launch, stop, and share states clear. Make actions look different from status.
-- Confirmation text names the exact action that the user approves.
+- Use the [BB registry](app/components.json) primitives and Hugeicons.
+- Replace **Start** with **Stop** while the preview runs.
+- Disable **Open in browser** until a URL is ready.
+- Replace **Share** with **Unshare** when the port has a share URL.
+- After **Kill**, show **Confirm** and **Cancel** on that row. Escape cancels.
+- Name the action and target in agent requests. Disable both buttons during submission.
 
-## Accessibility
+## Do's and Don'ts
 
-- Every control works from the keyboard. Icon-only buttons carry an `aria-label`.
+- Do test every control with the keyboard. Give icon-only controls an `aria-label`.
+- Do show errors as text with `role="alert"` in the panels.
+- Don't make a status badge look like a button.
+- Don't introduce colors, fonts, or radii outside the BB theme.
 
 ## Versions
 
-| Name | Status | Doop frame |
-| --- | --- | --- |
-| BB host theme | production | none |
-| Project icon (`favicon.png`, auto-detected) | production | none |
+| Version | Surface | Status | Frames | Notes |
+| --- | --- | --- | --- | --- |
+| BB host theme | Preview | production | None | [Browser modes](https://github.com/forsvn-labs/app-preview/tree/v0.2.8) |
+| BB host theme | Ports | production | None | [Port actions](https://github.com/forsvn-labs/app-preview/tree/v0.2.6) |
+| BB host theme | Agent confirmation | production | None | [v0.2.9](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.9) |
+| BB Play | Marketplace listing | production | None | [Listing](https://github.com/get-bb/marketplace/blob/main/entries/app-preview.json) |
+| Auto-detected icon | Project icon | production | None | [Icon commit](https://github.com/forsvn-labs/app-preview/commit/b02cbda1099149698787c30ed0953ab0c5cdc31c) |
 
 ## Surface map
 
-| Surface | Version used | Use on |
+| Surface | Where in code | Canvas page |
 | --- | --- | --- |
-| BB Preview and Ports panels | BB host theme | |
-| Marketplace listing | BB `Play` icon | |
+| Preview | [Thread panel, header, and palette](app/app.tsx) | None |
+| Ports | [Sidebar panel](app/ports-panel.tsx) | None |
+| Agent confirmation | [Confirmation form](app/confirm-form.tsx) | None |
+| Marketplace listing | [Play icon in the manifest](app/package.json) | None |
+| Project icon | [Repository image](favicon.png) | None |
+
+## Taste and rationale
+
+- **Preference:** Make the plugin feel like part of BB. Keep controls familiar
+  and distinguish actions from status. [Original rules](https://github.com/forsvn-labs/app-preview/blob/563fcf4/DESIGN.md)
+- **Decision, 2026-09-10:** Ask before an agent shares, unshares, or kills.
+  These actions change who can reach an app or stop a process.
+  [Release](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.9)
+- **Open question:** Does the [marketplace listing](https://github.com/get-bb/marketplace/blob/main/entries/app-preview.json)
+  need a custom icon or screenshots? It uses **Play** today. If the owner
+  chooses custom artwork, keep its editable frames in Doop.

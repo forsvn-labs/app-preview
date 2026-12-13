@@ -1,0 +1,11 @@
+{
+  "version": 3,
+  "id": "app-preview",
+  "name": "App Preview",
+  "workspace": {
+    "id": "forsvn",
+    "name": "FORSVN",
+    "owner": "forsvn-labs"
+  },
+  "color": "#ceb94c"
+}

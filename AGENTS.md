@@ -3,7 +3,8 @@
 Before project work, read the top of [PROGRESS.md](PROGRESS.md). Open the other
 records when the task needs them. Use the `horsemen` skill to keep them current.
 
-Project records: [VISION.md](VISION.md), [USAGE.md](USAGE.md),
+Project records: [VISION.md](VISION.md), [FEATURES.md](FEATURES.md),
 [PROGRESS.md](PROGRESS.md), [ANATOMY.md](ANATOMY.md).
 
-Supporting docs: [DESIGN.md](DESIGN.md), [TASTE.md](TASTE.md), [README.md](README.md), [CHANGELOG.md](CHANGELOG.md).
+Supporting docs: [DESIGN.md](DESIGN.md), [BINARY.md](BINARY.md),
+[README.md](README.md), [CHANGELOG.md](CHANGELOG.md).
