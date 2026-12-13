@@ -80,6 +80,6 @@ BB supplies the theme. The plugin defines no separate tokens or design canvas.
 - **Decision, 2026-09-10:** Ask before an agent shares, unshares, or kills.
   These actions change who can reach an app or stop a process.
   [Release](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.9)
-- **Open question:** Does the [marketplace listing](https://github.com/get-bb/marketplace/blob/main/entries/app-preview.json)
-  need a custom icon or screenshots? It uses **Play** today. If the owner
-  chooses custom artwork, keep its editable frames in Doop.
+- **Decision, 2026-12-13:** The [owner](PROGRESS.md#2026-12-13) kept the BB **Play** icon for the
+  [marketplace listing](https://github.com/get-bb/marketplace/blob/main/entries/app-preview.json).
+  Use Doop for editable frames only if the owner requests custom artwork.
