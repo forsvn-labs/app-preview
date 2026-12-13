@@ -1,22 +1,82 @@
 # Progress
 
-Next action: Recheck [marketplace PR #194](https://github.com/get-bb/marketplace/pull/194)
-and reinstall the intended `app/` subdirectory entry. Owner: unknown.
+## 2026-12-13
 
-## Next
+**Shipped:** Nothing shipped today. The marketplace entry still points to the old repository address.
 
-- Verify tag and subdirectory installation from the marketplace.
-- Before the next release, fix the legacy repository name in [app/package.json](app/package.json) and the install line in [app/README.md](app/README.md).
-- Rerun `npm test`, `npm run lint`, and `npm run typecheck`. TypeScript and oxlint debt exists but is not measured.
+**For people:** Use the [checkout instructions](README.md#quick-start) while we check the marketplace install.
 
-## Backlog
+**Next:** The release maintainer should reinstall from the marketplace and check that BB loads `app/` from the intended tag.
 
-- Process logs, watch mode, `ports ps`, and orphan cleanup. Not approved scope.
+**Blocked:** We need a successful install from the listing before we can recommend it. The marketplace change merged on October 3, but that does not prove the install works.
 
-## Shipped
+**Proof:** [Marketplace PR #194](https://github.com/get-bb/marketplace/pull/194) · [Current listing](https://github.com/get-bb/marketplace/blob/main/entries/app-preview.json) · [Tagged app](https://github.com/forsvn-labs/app-preview/tree/v0.2.9/app)
 
-- 2026-12-04: Design records follow the design-home rule: DESIGN.md in the design.md format and TASTE.md. [PR #8](https://github.com/forsvn-labs/app-preview/pull/8)
-- 2026-09-10: Agents can start only detected recipes and need confirmation for share, unshare, and kill. Scoped packages work. [v0.2.9](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.9)
-- 2026-09-07: Users pick manual or agent browser mode; Preview prefers the frontend ready URL. [v0.2.8](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.8)
-- 2026-09-06: Users can list, share, and kill ports from the Ports panel. [v0.2.6](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.6)
-- 2026-09-05: Users can preview on a remote browser through BB Connect. [v0.2.2](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.2)
+### Before the next release
+
+- Correct the repository address in [the package](app/package.json) and the install command in [the plugin guide](app/README.md).
+- Review the [development checks](ANATOMY.md#run). All 111 tests passed with Node 26. The current checkout reported 963 lint errors and 40 TypeScript errors.
+
+### Backlog
+
+- Process logs, watch mode, `ports ps`, and orphan cleanup are ideas only.
+
+## 2026-12-04
+
+**Shipped:** Internal design notes now distinguish the BB panel rules from design preferences.
+
+**For people:** Contributors can compare the rules with the [reasons behind them](DESIGN.md#taste-and-rationale).
+
+**Next:** Not recorded
+
+**Blocked:** Not recorded
+
+**Proof:** [PR #8](https://github.com/forsvn-labs/app-preview/pull/8)
+
+## 2026-09-10
+
+**Shipped:** Agents can start only detected recipes and need confirmation for share, unshare, and kill. Scoped packages work.
+
+**For people:** You can check the action and port before an agent exposes your app or stops a process.
+
+**Next:** Not recorded
+
+**Blocked:** Not recorded
+
+**Proof:** [v0.2.9](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.9) · [Try it](FEATURES.md#ask-an-agent-to-run-a-preview)
+
+## 2026-09-07
+
+**Shipped:** Users pick manual or agent browser mode; Preview prefers the frontend ready URL.
+
+**For people:** You can keep the browser closed until you want to see the app.
+
+**Next:** Not recorded
+
+**Blocked:** Not recorded
+
+**Proof:** [v0.2.8](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.8) · [Try it](FEATURES.md#choose-when-the-browser-opens)
+
+## 2026-09-06
+
+**Shipped:** Users can list, share, and kill ports from the Ports panel.
+
+**For people:** Check which process uses a port before you stop it.
+
+**Next:** Not recorded
+
+**Blocked:** Not recorded
+
+**Proof:** [v0.2.6](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.6) · [Try it](FEATURES.md#find-a-listening-port)
+
+## 2026-09-05
+
+**Shipped:** Users can preview on a remote browser through BB Connect.
+
+**For people:** Open the share URL on your phone while the app runs on the BB machine.
+
+**Next:** Not recorded
+
+**Blocked:** Not recorded
+
+**Proof:** [v0.2.2](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.2) · [Try it](FEATURES.md#share-to-a-phone-or-remote-browser)
