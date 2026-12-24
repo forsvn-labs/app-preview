@@ -7,7 +7,7 @@ to see which processes listen on the BB machine.
 ## Quick start
 
 Use BB 0.41 or later with plugin SDK 0.4.34 or later. Start at the root of
-this checkout. The [marketplace entry](PROGRESS.md#2026-12-13) still uses
+this checkout. The [marketplace entry](.horsemen/PROGRESS.md#2026-12-13) still uses
 the old repository address.
 
 1. Install the plugin:
@@ -29,15 +29,15 @@ BB Connect can make the app available to anyone with the share URL.
 
 ## Explore
 
-- [Preview and manage ports](FEATURES.md) · [Release notes](CHANGELOG.md)
-- [Product goals](VISION.md) · [Current work](PROGRESS.md)
-- [Operator guide](ANATOMY.md) · [Design rules](DESIGN.md) · [Original files](BINARY.md)
+- [Preview and manage ports](.horsemen/FEATURES.md) · [Release notes](CHANGELOG.md)
+- [Product goals](.horsemen/VISION.md) · [Current work](.horsemen/PROGRESS.md)
+- [Operator guide](.horsemen/ANATOMY.md) · [Design rules](.horsemen/DESIGN.md) · [Original files](.horsemen/BINARY.md)
 
 ## Contributing
 
 [Report a problem](https://github.com/forsvn-labs/app-preview/issues) with the
 BB version, steps, and expected result. Before you open a pull request, run
-the [development checks](ANATOMY.md#run) from `app/`. Include any failures.
+the [development checks](.horsemen/ANATOMY.md#run) from `app/`. Include any failures.
 
 ## License
 

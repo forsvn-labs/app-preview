@@ -2,7 +2,7 @@
 
 ## Start
 
-[Install from a checkout](README.md#quick-start) with BB 0.41+ and plugin SDK
+[Install from a checkout](../README.md#quick-start) with BB 0.41+ and plugin SDK
 0.4.34+. Open a thread for a worktree you trust. Run `bb preview detect`.
 Check the `Workspace:` and `Command:` lines before you start the app.
 This full-trust plugin can install dependencies and run repository scripts.
@@ -24,7 +24,7 @@ to `detect`, `start`, `restart`, `stop`, and `status`.
 
 **Result:** BB runs the app in a thread terminal. The panel shows the status
 and URL. If the app prints both an API URL and a frontend URL, Preview prefers
-the frontend. See the [demo](app/demo.gif).
+the frontend. See the [demo](../app/demo.gif).
 
 **Example:** Run `bb preview start`. Once the server is ready, `bb preview status`
 shows `Status: running` and an `Open:` URL. Use `bb preview restart` or
@@ -127,7 +127,7 @@ BB waits for your decision on agent requests to share, unshare, or kill.
 and command with `bb preview detect` in the same thread.
 
 **Tip:** If detection fails, use **Start command** in the panel. See the
-[agent workflow](app/skills/app-preview/SKILL.md) for the tool inputs.
+[agent workflow](../app/skills/app-preview/SKILL.md) for the tool inputs.
 
 **Limits:** `preview_app` can only start a detected recipe. It cannot run a
 custom command.

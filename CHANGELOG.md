@@ -2,16 +2,16 @@
 
 ## Unreleased
 
-- The [playbook](FEATURES.md) now includes command output and steps to check
-  a share or stop a listener. See [Progress](PROGRESS.md) for install checks.
+- The [playbook](.horsemen/FEATURES.md) now includes command output and steps to check
+  a share or stop a listener. See [Progress](.horsemen/PROGRESS.md) for install checks.
 
 ## 0.2.9 — 2026-09-10
 
 ### Changed
 
 - Start passes the program and arguments separately. Use plain arguments
-  when you [override a command](FEATURES.md#preview-an-app).
-- Agents can only start detected recipes. [Confirm agent requests](FEATURES.md#ask-an-agent-to-run-a-preview)
+  when you [override a command](.horsemen/FEATURES.md#preview-an-app).
+- Agents can only start detected recipes. [Confirm agent requests](.horsemen/FEATURES.md#ask-an-agent-to-run-a-preview)
   to share, unshare, or kill in BB. The install guide explains scripts,
   dependencies, process signals, and BB Connect access.
 
@@ -25,7 +25,7 @@
 
 ### Added
 
-- [Choose when the browser opens](FEATURES.md#choose-when-the-browser-opens).
+- [Choose when the browser opens](.horsemen/FEATURES.md#choose-when-the-browser-opens).
   Select `agent` for automatic tabs. The default is `manual`.
 
 ### Fixed
@@ -39,9 +39,9 @@
 
 ### Added
 
-- Adjust browser settings and [find listening ports](FEATURES.md#find-a-listening-port).
+- Adjust browser settings and [find listening ports](.horsemen/FEATURES.md#find-a-listening-port).
   Use **Share** and **Unshare** in Preview or Ports. Use **Kill** to
-  [free a development port](FEATURES.md#free-a-port). System apps and
+  [free a development port](.horsemen/FEATURES.md#free-a-port). System apps and
   Docker-published ports are protected.
 
 ### Fixed
@@ -55,7 +55,7 @@
 ### Added
 
 - Preview manages the in-app browser and reports when a worktree is unavailable.
-  Use BB Connect to [open a preview remotely](FEATURES.md#share-to-a-phone-or-remote-browser).
+  Use BB Connect to [open a preview remotely](.horsemen/FEATURES.md#share-to-a-phone-or-remote-browser).
 
 [Release v0.2.2](https://github.com/forsvn-labs/app-preview/releases/tag/v0.2.2)
 
@@ -63,7 +63,7 @@
 
 ### Added
 
-- [Preview an app](FEATURES.md#preview-an-app) from the current BB thread.
+- [Preview an app](.horsemen/FEATURES.md#preview-an-app) from the current BB thread.
   Choose a startable app in a monorepo and control it from the panel.
 
 [Tag v0.1.0](https://github.com/forsvn-labs/app-preview/tree/v0.1.0)
