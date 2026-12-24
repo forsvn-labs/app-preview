@@ -6,7 +6,7 @@
 
 The owner approved the [vision](VISION.md#what-we-choose): one preview process per worktree instead of a general process manager. Keep the [BB Play icon](DESIGN.md#taste-and-rationale). Use Doop only if the owner requests custom artwork.
 
-**For people:** Use the [checkout instructions](README.md#quick-start) while we check the marketplace install.
+**For people:** Use the [checkout instructions](../README.md#quick-start) while we check the marketplace install.
 
 **Next:** The release maintainer should reinstall from the marketplace and check that BB loads `app/` from the intended tag.
 
@@ -16,7 +16,7 @@ The owner approved the [vision](VISION.md#what-we-choose): one preview process p
 
 ### Before the next release
 
-- Correct the repository address in [the package](app/package.json) and the install command in [the plugin guide](app/README.md).
+- Correct the repository address in [the package](../app/package.json) and the install command in [the plugin guide](../app/README.md).
 - Review the [development checks](ANATOMY.md#run). All 111 tests passed with Node 26. The current checkout reported 963 lint errors and 40 TypeScript errors.
 
 ### Backlog
